@@ -12,7 +12,7 @@ test("public source has no shell placeholders", () => {
 });
 
 test("required profile and project links are exact", () => {
-  for (const value of ["github.com/mrnicholasbcarter-code", "linkedin.com/in/nicholas-carter-dev", "prediction-market-sdk", "verdict-core", "verdict-risk"]) assert.match(source, new RegExp(value.replaceAll("/", "\\/")));
+  for (const value of ["github.com/mrnicholasbcarter-code", "linkedin.com/in/nicholas-carter-dev", "upwork.com/freelancers/~01aa0036f6c4dd8a21", "prediction-market-sdk", "verdict-core", "verdict-risk"]) assert.match(source, new RegExp(value.replaceAll("/", "\\/")));
 });
 
 test("domain email is published and resume downloads exist", () => {
@@ -36,7 +36,7 @@ test("public copy keeps project limits without internal launch notes", () => {
 
 test("career copy represents the supplied resumes without private contact details", () => {
   const content = readFileSync("content/site.ts", "utf8");
-  for (const name of ["20+ years", "AgileThought", "Mad Mobile", "Blue Cross Blue Shield of Michigan", "Compuware", "Wayne County", "Lakeland High School"]) assert.ok(content.includes(name), name);
+  for (const name of ["22 years", "AgileThought", "Mad Mobile", "Blue Cross Blue Shield of Michigan", "Compuware", "Wayne County", "Lakeland High School"]) assert.ok(content.includes(name), name);
   assert.equal(source.includes("941-248-4178"), false);
   assert.equal(source.includes("This project-based profile"), false);
 });

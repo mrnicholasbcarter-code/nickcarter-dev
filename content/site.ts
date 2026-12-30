@@ -3,14 +3,15 @@ export const site = {
   shortName: "NC",
   title: "Senior software engineer · Full stack, data & AI",
   location: "Sarasota, Florida",
-  availability: "Open to senior/staff engineering roles and selected client work",
+  availability: "Available for contract work and senior/staff engineering roles",
   email: "nick@nickcarter.dev",
   url: "https://nickcarter.dev",
   summary:
-    "I’m Nicholas Carter, a software engineer with 20+ years across web, mobile, and backend development. At AgileThought, I led a Deloitte Symphony team and built Bankers Surety’s platform end to end. At Mad Mobile, I owned VF Corp’s MPOS and Sysco’s inventory apps. My work now extends into data systems and AI infrastructure.",
+    "I’m Nicholas Carter, a software engineer with 22 years across web, mobile, and backend development. I built GM/OnStar infotainment apps, led one of 19 Deloitte Symphony teams, and built most of VF Corp’s mobile point-of-sale software before rolling it out in Switzerland. Today I fix and ship AI workflows, API integrations, and full-stack applications.",
   links: {
     github: "https://github.com/mrnicholasbcarter-code",
     linkedin: "https://www.linkedin.com/in/nicholas-carter-dev",
+    upwork: "https://www.upwork.com/freelancers/~01aa0036f6c4dd8a21",
   },
 } as const;
 
@@ -92,6 +93,21 @@ export const skillGroups = [
   },
 ] as const;
 
+export const services = [
+  {
+    title: "API and integration fixes",
+    copy: "Webhooks, auth, retries, rate limits, and data that doesn’t sync. I reproduce the failure, fix it, and leave a test that fails before and passes after.",
+  },
+  {
+    title: "Full-stack maintenance",
+    copy: "React, Angular, TypeScript/Node, Python/FastAPI, C#/.NET, and PostgreSQL. I rank open issues by user impact and ship small, reviewed changes.",
+  },
+  {
+    title: "AI workflow reliability",
+    copy: "Agents that stall on tool calls, provider fallback, approval steps, and cost control. I replay failed runs to find whether the prompt, the tools, or the provider is at fault.",
+  },
+] as const;
+
 export const engineeringPrinciples = [
   {
     title: "Work through the requirements",
@@ -108,7 +124,7 @@ export const engineeringPrinciples = [
 ] as const;
 
 export const resumeVariants = [
-  { slug: "general", label: "General", focus: "20+ years across enterprise consulting, healthcare, retail, technical leadership, and AI infrastructure" },
+  { slug: "general", label: "General", focus: "22 years across automotive, healthcare, retail, enterprise consulting, technical leadership, and AI infrastructure" },
   { slug: "data-ai", label: "Data & AI", focus: "Python, SQL, real-time pipelines, ML training and inference, and AI model governance" },
   { slug: "full-stack", label: "Full Stack", focus: "React, Angular, Node.js, C#, accessible web and mobile experiences, and end-to-end delivery" },
 ] as const;
@@ -136,10 +152,12 @@ export const careerExperience = [
     role: "Senior Consultant · Team Lead",
     period: "Jan 2018 – Nov 2023",
     location: "Tampa / St. Petersburg, FL",
-    summary: "Led one of 17 Deloitte Symphony teams and built Bankers Surety’s platform end to end, leading the client relationship as well as development.",
+    summary: "Led one of 19 Deloitte Symphony teams, owned the React work on its ML-enabled Our Plan module, and built Bankers Surety’s platform end to end, leading the client relationship as well as development.",
     highlights: [
+      "Owned the React implementation of Our Plan, a Deloitte Symphony module that used machine learning to derive audit controls across industries, and contributed to its C# backend, database, and DevOps work.",
+      "Built Bankers Surety’s insurance bond platform end to end in about four months: C# services, Entity Framework, Angular UI, integrations, Azure, and pipelines.",
       "Team lead on Deloitte’s Symphony platform and owner of its React component library across three major versions.",
-      "Built Bankers Surety’s platform end to end: C# services, Entity Framework, Angular UI, integrations, Azure, and pipelines.",
+      "On a legacy integration migration, mapped endpoint contracts into C# and SQL, derived types from the endpoints, and generated test cases matching each signature, writing failing tests before the implementation.",
       "Supported architecture and implementation planning, code review, defect resolution, production troubleshooting, and release delivery.",
       "Applied responsive design, accessibility, and cross-browser practices to long-lived enterprise applications.",
     ],
@@ -149,10 +167,10 @@ export const careerExperience = [
     role: "Senior Software Developer, Team Lead",
     period: "Jul 2016 – Jan 2018",
     location: "Tampa, FL",
-    summary: "Owned VF Corp’s Concierge MPOS, deployed in Stabio, Switzerland, and Sysco’s inventory and chatbot ordering apps, leading teams of up to 10.",
+    summary: "Built most of VF Corp’s Concierge mobile point-of-sale software and handled its deployment and rollout in Stabio, Switzerland; built Sysco’s conversational ordering chatbot; led teams of up to 10.",
     highlights: [
-      "Owned VF Corp Concierge MPOS for brands including Vans, Timberland, and The North Face.",
-      "Owned Sysco’s inventory and chatbot ordering apps and other core-services clients on AWS with Terraform.",
+      "Personally built most of the VF Corp Concierge MPOS software for brands including Vans, Timberland, and The North Face, then handled its deployment and rollout in Stabio, Switzerland.",
+      "Built Sysco’s conversational ordering chatbot and presented it to a Sysco VP in Houston; owned Sysco’s inventory app and other core-services clients on AWS with Terraform.",
       "Mentored developers, reviewed code, and coordinated delivery across client teams; recognized as Developer of the Month three consecutive months.",
     ],
   },
@@ -161,11 +179,11 @@ export const careerExperience = [
     role: "UI Lead · Senior Web Developer / Senior Web Designer",
     period: "Oct 2013 – Jul 2016",
     location: "Detroit, MI",
-    summary: "UI lead for Member Portal R2: responsive, WCAG-accessible healthcare UI on Java / Spring Boot services.",
+    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member mobile site, agent portal, internal support app, and CMS; UI lead for Member Portal R2.",
     highlights: [
+      "Received the one-time 1% Award, which required sign-off from three vice presidents, for work across five concurrent projects, plus a Team Project Award.",
       "Built responsive interfaces and reusable front-end patterns with Backbone, jQuery, Adobe CQ/CMS, HTML5, and CSS3.",
       "Partnered with UX, product, content, and engineering teams on WCAG accessibility, cross-browser support, and maintainability.",
-      "Received a Team Project Award and multiple internal recognitions, including the 1% Award.",
     ],
   },
   {
@@ -173,8 +191,9 @@ export const careerExperience = [
     role: "Senior Software Developer",
     period: "Mar 2013 – Jul 2013",
     location: "Detroit, MI (Contract)",
-    summary: "Developed and supported GM infotainment software in a cross-platform environment.",
+    summary: "Built GM/OnStar infotainment applications, contributed to the platform SDK, and wrote the rotary-controller interface.",
     highlights: [
+      "Built three infotainment applications, contributed substantially to the SDK, and wrote the rotary-controller interface.",
       "Worked with HTML5, Angular, Node.js, WebSockets, and SOAP service integrations.",
       "Supported QA and release tooling, defect triage, and cross-platform troubleshooting.",
     ],
@@ -182,10 +201,11 @@ export const careerExperience = [
   {
     company: "Wayne County • Motor City Interactive • Enlighten • Summit Sports",
     role: "Earlier Engineering Roles",
-    period: "2006 – 2012",
+    period: "2004 – 2012",
     location: "Michigan",
     summary: "Built the foundation of my career across CMS, intranet and portal, e-commerce, and interactive web applications.",
     highlights: [
+      "At Summit Sports, was responsible for six e-commerce sites on a PHP/MySQL/Apache Linux stack.",
       "Developed applications with JavaScript, PHP/MySQL, reusable UI components, and server-side integrations.",
       "Worked with enterprise content-management platforms and publishing workflows.",
     ],

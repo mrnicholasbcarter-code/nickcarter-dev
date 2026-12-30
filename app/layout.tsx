@@ -31,9 +31,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <header className="site-header">
             <Link href="/" className="brand" aria-label={`${site.name}, home`}>
               <span className="brand-mark" aria-hidden="true">{site.shortName}</span>
-              <span><strong>{site.name}</strong><small>Full stack · Data &amp; AI · 20+ years</small></span>
+              <span><strong>{site.name}</strong><small>Full stack · Data &amp; AI · 22 years</small></span>
             </Link>
             <nav aria-label="Primary navigation">
+              <Link href="/#services">Services</Link>
               <Link href="/#work">Work</Link>
               <Link href="/#approach">Approach</Link>
               <Link href="/docs">Docs</Link>
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <footer className="site-footer">
             <div><strong>{site.name}</strong><p>{site.location} · {site.availability}</p></div>
             <div className="footer-links">
+              <a href={site.links.upwork}>Upwork</a>
               <a href={site.links.github}>GitHub</a>
               <a href={site.links.linkedin}>LinkedIn</a>
               <Link href="/docs">Docs</Link>
