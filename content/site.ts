@@ -179,7 +179,7 @@ export const careerExperience = [
     role: "UI Lead · Senior Web Developer / Senior Web Designer",
     period: "Oct 2013 – Jul 2016",
     location: "Detroit, MI",
-    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member mobile site, agent portal, internal support app, and CMS; UI lead for Member Portal R2.",
+    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work; UI lead for Member Portal R2.",
     highlights: [
       "Received the one-time 1% Award, which required sign-off from three vice presidents, for work across five concurrent projects, plus a Team Project Award.",
       "Built responsive interfaces and reusable front-end patterns with Backbone, jQuery, Adobe CQ/CMS, HTML5, and CSS3.",
