@@ -176,10 +176,10 @@ export const careerExperience = [
   },
   {
     company: "Blue Cross Blue Shield of Michigan",
-    role: "UI Lead · Senior Web Developer / Senior Web Designer",
+    role: "Senior Web Developer / Senior Web Designer",
     period: "Oct 2013 – Jul 2016",
     location: "Detroit, MI",
-    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work; UI lead for Member Portal R2.",
+    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work.",
     highlights: [
       "Received the one-time 1% Award, which required sign-off from three vice presidents, for work across five concurrent projects, plus a Team Project Award.",
       "Built responsive interfaces and reusable front-end patterns with Backbone, jQuery, Adobe CQ/CMS, HTML5, and CSS3.",
@@ -217,3 +217,55 @@ export const education = {
   school: "Lakeland High School, White Lake, MI",
   year: "2005",
 } as const;
+
+export const clientNames = ["GM / OnStar", "Deloitte Symphony", "Blue Cross Blue Shield of Michigan", "VF Corporation", "Sysco"] as const;
+
+export const heroStats = [
+  { value: "22", label: "years across web, mobile, and backend development" },
+  { value: "19", label: "Deloitte Symphony teams; I led one" },
+  { value: "3", label: "GM/OnStar infotainment apps I built" },
+] as const;
+
+export const featuredWork = [
+  {
+    client: "GM / OnStar",
+    context: "Automotive · Compuware",
+    summary: "Built GM/OnStar infotainment applications, contributed to the platform SDK, and wrote the rotary-controller interface.",
+    image: "/work/01-automotive-infotainment-dark.jpg",
+    alt: "Illustration of an in-vehicle display running three apps on a platform SDK, driven by a rotary controller.",
+  },
+  {
+    client: "Deloitte Symphony",
+    context: "Enterprise audit · AgileThought",
+    summary: "Led one of 19 Deloitte Symphony teams and owned the React implementation of Our Plan, a Symphony module that used machine learning to derive audit controls across industries.",
+    image: "/work/02-ml-audit-controls-dark.jpg",
+    alt: "Illustration of an industry profile feeding a machine-learning model that suggests audit controls.",
+  },
+  {
+    client: "VF Corporation",
+    context: "Retail point of sale · Mad Mobile",
+    summary: "Built most of VF Corp’s Concierge mobile point-of-sale software for brands including Vans, Timberland, and The North Face, then handled its deployment and rollout in Stabio, Switzerland.",
+    image: "/work/06-retail-mobile-pos-dark.jpg",
+    alt: "Illustration of a handheld point-of-sale app connected to store services.",
+  },
+  {
+    client: "Blue Cross Blue Shield of Michigan",
+    context: "Healthcare",
+    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work.",
+    image: "/work/05-healthcare-member-agent-retail-dark.jpg",
+    alt: "Illustration of member, agent, and retail products sharing core services and a DevOps pipeline.",
+  },
+] as const;
+
+// Steps of Verdict's credential-free demo, as described in the Verdict project entry above.
+export const verdictRun = [
+  { step: "plan", text: "A goal goes in; Verdict plans a DAG of tasks" },
+  { step: "admit", text: "Models are admitted for the work" },
+  { step: "run", text: "Parallel workers start" },
+  { step: "fault", text: "Injected worker fault → rerouted to another model on the same node", warn: true },
+  { step: "verify", text: "Ownership and checks verified" },
+  { step: "review", text: "Independent review runs" },
+  { step: "receipt", text: "Tamper-evident receipt written", done: true },
+] as const;
+
+export const stackHighlights = ["React", "Angular", "TypeScript", "Node.js", "C#", "Python", "FastAPI", "PostgreSQL", "AWS, Azure & GCP", "LLM routing"] as const;

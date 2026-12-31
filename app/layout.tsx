@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { Reveal } from "@/components/reveal";
 import { site } from "@/content/site";
+
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,12 +27,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#f4f0e8" };
+export const viewport: Viewport = { colorScheme: "dark", themeColor: "#06070a" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${grotesk.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body>
+        <Reveal />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <div className="site-shell">
           <header className="site-header">
@@ -41,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/resume">Resume</Link>
               <a href={site.links.github} target="_blank" rel="noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a>
             </nav>
+            <a className="nav-status" href={site.links.upwork} target="_blank" rel="noreferrer"><span className="status-dot" aria-hidden="true" />Available<span className="sr-only"> for contract work on Upwork (opens in a new tab)</span></a>
           </header>
           <main id="main-content">{children}</main>
           <footer className="site-footer">

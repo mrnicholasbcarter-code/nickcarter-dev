@@ -93,5 +93,47 @@ test("homepage leads with engineering identity, contact, and attributed career w
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Senior engineer.");
   await expect(page.getByRole("link", { name: "Discuss a role" })).toHaveAttribute("href", "mailto:nick@nickcarter.dev");
   const career = page.locator("#experience");
-  for (const text of ["Deloitte", "Bankers Surety", "VF Corp", "Member Portal R2"]) await expect(career).toContainText(text);
+  for (const text of ["Deloitte", "Bankers Surety", "VF Corp", "Blue Cross Blue Shield of Michigan"]) await expect(career).toContainText(text);
+});
+
+test("homepage shows the client map and the Verdict demo run", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("img", { name: /GM\/OnStar, Deloitte Symphony/ })).toBeVisible();
+  const run = page.getByRole("region", { name: "Verdict · demo run" });
+  await expect(run).toContainText("Tamper-evident receipt written");
+  await expect(run).toContainText("fixtures, not live providers");
+});
+
+test("motion is off for visitors who ask for reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveClass(/reveal-ready/);
+  const animation = await page.locator(".map-link").first().evaluate((el) => getComputedStyle(el).animationName);
+  expect(animation).toBe("none");
+});
+
+for (const width of [320, 360, 393, 768, 1280]) {
+  test(`header and intro background hold together at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    const middle = (el: Element) => { const box = el.getBoundingClientRect(); return Math.round(box.top + box.height / 2); };
+    const navRows = await page.locator(".site-header nav a").evaluateAll((links) => new Set(links.map((link) => Math.round(link.getBoundingClientRect().top))).size);
+    expect(navRows).toBe(1);
+    expect(Math.abs((await page.locator(".brand").evaluate(middle)) - (await page.locator(".nav-status").evaluate(middle)))).toBeLessThanOrEqual(2);
+    for (const layer of ["::before", "::after"]) {
+      const layerWidth = await page.locator(".intro").evaluate((el, pseudo) => parseFloat(getComputedStyle(el, pseudo).width), layer);
+      expect(layerWidth).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+    }
+    const footerOverhang = await page.locator(".site-footer").evaluate((footer) => Math.max(...[...footer.querySelectorAll("*")].map((el) => el.getBoundingClientRect().right)) - footer.getBoundingClientRect().right);
+    expect(footerOverhang).toBeLessThanOrEqual(0.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBeTruthy();
+  });
+}
+
+test("shared link rows and project drawings keep their styles", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".capabilities .actions").first()).toHaveCSS("display", "flex");
+  await expect(page.locator(".project-docs-link").first()).toHaveCSS("display", "inline-flex");
+  expect(await page.locator(".drawing-line").first().evaluate((el) => getComputedStyle(el).stroke)).not.toBe("none");
+  expect(await page.locator(".system-drawing text").first().evaluate((el) => getComputedStyle(el).fill)).not.toBe("rgb(0, 0, 0)");
 });
