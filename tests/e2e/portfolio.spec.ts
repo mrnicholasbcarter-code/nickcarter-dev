@@ -93,5 +93,5 @@ test("homepage leads with engineering identity, contact, and attributed career w
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Senior engineer.");
   await expect(page.getByRole("link", { name: "Discuss a role" })).toHaveAttribute("href", "mailto:nick@nickcarter.dev");
   const career = page.locator("#experience");
-  for (const text of ["Deloitte", "Bankers Surety", "VF Corp", "Member Portal R2"]) await expect(career).toContainText(text);
+  for (const text of ["Deloitte", "Bankers Surety", "VF Corp", "Blue Cross Blue Shield of Michigan"]) await expect(career).toContainText(text);
 });
