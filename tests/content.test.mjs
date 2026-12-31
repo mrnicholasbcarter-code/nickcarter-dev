@@ -40,3 +40,7 @@ test("career copy represents the supplied resumes without private contact detail
   assert.equal(source.includes("941-248-4178"), false);
   assert.equal(source.includes("This project-based profile"), false);
 });
+
+test("no page claims a UI lead title", () => {
+  assert.doesNotMatch(source, /\bUI[ -]+(team )?lead\b/i);
+});

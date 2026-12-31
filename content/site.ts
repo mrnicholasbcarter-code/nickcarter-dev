@@ -176,10 +176,10 @@ export const careerExperience = [
   },
   {
     company: "Blue Cross Blue Shield of Michigan",
-    role: "UI Lead · Senior Web Developer / Senior Web Designer",
+    role: "Senior Web Developer / Senior Web Designer",
     period: "Oct 2013 – Jul 2016",
     location: "Detroit, MI",
-    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work; UI lead for Member Portal R2.",
+    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work.",
     highlights: [
       "Received the one-time 1% Award, which required sign-off from three vice presidents, for work across five concurrent projects, plus a Team Project Award.",
       "Built responsive interfaces and reusable front-end patterns with Backbone, jQuery, Adobe CQ/CMS, HTML5, and CSS3.",
@@ -250,7 +250,7 @@ export const featuredWork = [
   },
   {
     client: "Blue Cross Blue Shield of Michigan",
-    context: "Healthcare · UI lead",
+    context: "Healthcare",
     summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work.",
     image: "/work/05-healthcare-member-agent-retail-dark.jpg",
     alt: "Illustration of member, agent, and retail products sharing core services and a DevOps pipeline.",

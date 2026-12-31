@@ -26,12 +26,12 @@ export function ClientMap() {
         return <path key={`l-${n.label}`} className="map-link" d={`M${cx},${cy} Q${mx},${my} ${n.x},${n.y}`} />;
       })}
       {nodes.map((n) => {
-        const w = n.label.length * 8.4 + 34;
+        const w = n.label.length * 9.6 + 38;
         return (
           <g key={n.label} className="map-node">
-            <rect x={n.x - w / 2} y={n.y - 17} width={w} height="34" rx="9" />
+            <rect x={n.x - w / 2} y={n.y - 19} width={w} height="38" rx="9" />
             <circle cx={n.x - w / 2 + 13} cy={n.y} r="3.5" className={"own" in n ? "dot-own" : "dot"} />
-            <text x={n.x - w / 2 + 24} y={n.y + 4.5}>{n.label}</text>
+            <text x={n.x - w / 2 + 24} y={n.y + 5.5}>{n.label}</text>
           </g>
         );
       })}

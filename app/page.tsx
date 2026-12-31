@@ -100,7 +100,7 @@ export default function HomePage() {
 
     <section className="section capabilities" id="services" aria-labelledby="services-title">
       <div className="section-heading" data-reveal><div><p className="eyebrow">03 / Work with me</p><h2 id="services-title">Small, tested fixes. <em>Then more.</em></h2></div><p>I take on contract work by the project or by the hour, starting with one clearly scoped fix. We agree on what “done” means first, and every change ships with a test.</p></div>
-      <div className="skill-grid">{services.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
+      <div className="skill-grid services-grid">{services.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
       <div className="actions"><a className="text-link" href={site.links.upwork} target="_blank" rel="noreferrer">Start a project on Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a className="text-link quiet-link" href={`mailto:${site.email}`}>Email me about a project <Arrow /></a></div>
     </section>
 
