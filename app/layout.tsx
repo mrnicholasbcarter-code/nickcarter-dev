@@ -1,7 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Instrument_Serif, Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
+import { ThemePicker } from "@/components/theme-picker";
 import { site } from "@/content/site";
+
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-newsreader", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+
+// Runs before first paint so a saved theme never flashes the default.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,11 +30,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#f4f0e8" };
+export const viewport: Viewport = { colorScheme: "dark light", themeColor: "#0d0d0e" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" className={`${instrument.variable} ${newsreader.variable} ${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <div className="site-shell">
@@ -41,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/resume">Resume</Link>
               <a href={site.links.github} target="_blank" rel="noreferrer">GitHub<span className="sr-only"> (opens in a new tab)</span></a>
             </nav>
+            <ThemePicker />
           </header>
           <main id="main-content">{children}</main>
           <footer className="site-footer">

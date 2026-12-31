@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { careerExperience, careerSummary, engineeringPrinciples, projects, services, site, skillGroups } from "@/content/site";
+import { careerExperience, careerSummary, clientNames, engineeringPrinciples, featuredWork, heroStats, projects, services, site, skillGroups } from "@/content/site";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
@@ -35,19 +36,35 @@ export default function HomePage() {
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-kicker"><p className="eyebrow">Senior software engineer · 22 years</p><span className="mono">Sarasota, FL / Available for contract work</span></div>
-      <div className="hero-copy">
-        <h1 id="hero-title">Senior engineer.<br /><em>Across the stack.</em></h1>
-        <div className="hero-intro"><p className="lede">{site.summary}</p><div className="actions"><a className="text-link" href={site.links.upwork} target="_blank" rel="noreferrer">Hire me on Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a className="text-link quiet-link" href={`mailto:${site.email}`}>Discuss a role <Arrow /></a><Link className="text-link quiet-link" href="/resume">Review resume <Arrow /></Link></div></div>
+    <section className="intro" aria-labelledby="hero-title">
+      <p className="intro-label"><span className="status-dot" aria-hidden="true" />Available for contract work · Sarasota, FL · 22 years</p>
+      <div className="intro-copy">
+        <h1 id="hero-title">Senior engineer. <em>Across the stack.</em></h1>
+        <p className="lede">{site.summary}</p>
+        <div className="intro-actions">
+          <a className="pill pill-primary" href={site.links.upwork} target="_blank" rel="noreferrer">Hire me on Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a>
+          <a className="pill pill-secondary" href={`mailto:${site.email}`}>Discuss a role</a>
+          <Link className="text-link quiet-link" href="/resume">Review resume <Arrow /></Link>
+        </div>
       </div>
-      <aside className="hero-aside" aria-label="Engineering focus"><div className="figure-label"><span>Current work / AI</span><span>Systems engineering</span></div><SystemDrawing /><p>Current focus:<br />AI systems that explain their decisions.</p><span className="aside-note mono">Model routing / policy checks / decision receipts</span></aside>
-      <div className="hero-bottom"><span className="status"><span className="status-dot" aria-hidden="true" />{site.availability}</span><span className="mono">Experience & recent work ↓</span></div>
+      <ul className="intro-stats" aria-label="Career at a glance">{heroStats.map((stat) => <li key={stat.value}><strong>{stat.value}</strong><span>{stat.label}</span></li>)}</ul>
+    </section>
+
+    <section className="client-strip" aria-labelledby="clients-title">
+      <h2 id="clients-title">Selected clients</h2>
+      <ul>{clientNames.map((name) => <li key={name}>{name}</li>)}</ul>
     </section>
 
     <section className="section resume-section" id="experience" aria-labelledby="experience-title">
       <div className="section-heading"><div><p className="eyebrow">01 / A career in software</p><h2 id="experience-title">The work behind<br /><em>the experience.</em></h2></div><p>Hands-on engineering and team leadership across automotive, healthcare, retail, and consulting.</p></div>
+      <ul className="work-cards" aria-label="Selected client work">{featuredWork.map((work) => <li className="work-card" key={work.client}>
+        <div className="work-card-media"><Image src={work.image} alt={work.alt} width={1200} height={900} sizes="(max-width: 700px) 100vw, 50vw" /></div>
+        <p className="project-eyebrow">{work.context}</p>
+        <h3>{work.client}</h3>
+        <p>{work.summary}</p>
+      </li>)}</ul>
       <p className="body-large">{careerSummary}</p>
+      <p className="work-subhead">Recent roles</p>
       <div className="experience-list">{careerExperience.slice(1, 4).map((role) => <article key={role.company}><div><p className="project-eyebrow">{role.period}</p><h3>{role.company}</h3><p>{role.role}</p></div><div><p>{role.summary}</p></div></article>)}</div>
       <div className="actions"><Link className="text-link" href="/resume">View my full career & resume <Arrow /></Link></div>
     </section>
