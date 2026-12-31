@@ -124,6 +124,8 @@ for (const width of [320, 360, 393, 768, 1280]) {
       const layerWidth = await page.locator(".intro").evaluate((el, pseudo) => parseFloat(getComputedStyle(el, pseudo).width), layer);
       expect(layerWidth).toBe(await page.evaluate(() => document.documentElement.clientWidth));
     }
+    const footerOverhang = await page.locator(".site-footer").evaluate((footer) => Math.max(...[...footer.querySelectorAll("*")].map((el) => el.getBoundingClientRect().right)) - footer.getBoundingClientRect().right);
+    expect(footerOverhang).toBeLessThanOrEqual(0.5);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBeTruthy();
   });
 }
