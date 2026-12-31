@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { careerExperience, careerSummary, engineeringPrinciples, projects, site, skillGroups } from "@/content/site";
+import { careerExperience, careerSummary, engineeringPrinciples, projects, services, site, skillGroups } from "@/content/site";
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
@@ -31,22 +31,22 @@ export default function HomePage() {
     "@context": "https://schema.org", "@type": "ProfilePage",
     mainEntity: { "@type": "Person", name: site.name, url: site.url, email: site.email,
       address: { "@type": "PostalAddress", addressLocality: "Sarasota", addressRegion: "FL", addressCountry: "US" },
-      sameAs: [site.links.github, site.links.linkedin] },
+      sameAs: [site.links.github, site.links.linkedin, site.links.upwork] },
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-kicker"><p className="eyebrow">Senior software engineer · 20+ years</p><span className="mono">Sarasota, FL / Available for work</span></div>
+      <div className="hero-kicker"><p className="eyebrow">Senior software engineer · 22 years</p><span className="mono">Sarasota, FL / Available for contract work</span></div>
       <div className="hero-copy">
         <h1 id="hero-title">Senior engineer.<br /><em>Across the stack.</em></h1>
-        <div className="hero-intro"><p className="lede">{site.summary}</p><div className="actions"><a className="text-link" href={`mailto:${site.email}`}>Discuss a role <Arrow /></a><Link className="text-link quiet-link" href="/resume">Review resume <Arrow /></Link></div></div>
+        <div className="hero-intro"><p className="lede">{site.summary}</p><div className="actions"><a className="text-link" href={site.links.upwork} target="_blank" rel="noreferrer">Hire me on Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a className="text-link quiet-link" href={`mailto:${site.email}`}>Discuss a role <Arrow /></a><Link className="text-link quiet-link" href="/resume">Review resume <Arrow /></Link></div></div>
       </div>
       <aside className="hero-aside" aria-label="Engineering focus"><div className="figure-label"><span>Current work / AI</span><span>Systems engineering</span></div><SystemDrawing /><p>Current focus:<br />AI systems that explain their decisions.</p><span className="aside-note mono">Model routing / policy checks / decision receipts</span></aside>
       <div className="hero-bottom"><span className="status"><span className="status-dot" aria-hidden="true" />{site.availability}</span><span className="mono">Experience & recent work ↓</span></div>
     </section>
 
     <section className="section resume-section" id="experience" aria-labelledby="experience-title">
-      <div className="section-heading"><div><p className="eyebrow">01 / A career in software</p><h2 id="experience-title">The work behind<br /><em>the experience.</em></h2></div><p>Hands-on engineering and team leadership across consulting, retail, and healthcare.</p></div>
+      <div className="section-heading"><div><p className="eyebrow">01 / A career in software</p><h2 id="experience-title">The work behind<br /><em>the experience.</em></h2></div><p>Hands-on engineering and team leadership across automotive, healthcare, retail, and consulting.</p></div>
       <p className="body-large">{careerSummary}</p>
       <div className="experience-list">{careerExperience.slice(1, 4).map((role) => <article key={role.company}><div><p className="project-eyebrow">{role.period}</p><h3>{role.company}</h3><p>{role.role}</p></div><div><p>{role.summary}</p></div></article>)}</div>
       <div className="actions"><Link className="text-link" href="/resume">View my full career & resume <Arrow /></Link></div>
@@ -69,13 +69,19 @@ export default function HomePage() {
       </div>
     </section>
 
+    <section className="section capabilities" id="services" aria-labelledby="services-title">
+      <div className="section-heading"><div><p className="eyebrow">03 / Work with me</p><h2 id="services-title">Small, tested fixes. <em>Then more.</em></h2></div><p>I take on contract work by the project or by the hour, starting with one clearly scoped fix. We agree on what “done” means first, and every change ships with a test.</p></div>
+      <div className="skill-grid">{services.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
+      <div className="actions"><a className="text-link" href={site.links.upwork} target="_blank" rel="noreferrer">Start a project on Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a className="text-link quiet-link" href={`mailto:${site.email}`}>Email me about a project <Arrow /></a></div>
+    </section>
+
     <section className="section approach" id="approach" aria-labelledby="approach-title">
-      <div className="approach-intro"><p className="eyebrow">03 / How I work</p><h2 id="approach-title">From requirements<br /><em>through release.</em></h2><p>The job is more than implementation. It includes the client conversation, the design review, the difficult integration, and helping the next developer understand the code.</p></div>
+      <div className="approach-intro"><p className="eyebrow">04 / How I work</p><h2 id="approach-title">From requirements<br /><em>through release.</em></h2><p>The job is more than implementation. It includes the client conversation, the design review, the difficult integration, and helping the next developer understand the code.</p></div>
       <ol className="principle-list">{engineeringPrinciples.map((item, index) => <li key={item.title}><span className="mono">0{index + 1}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></li>)}</ol>
     </section>
 
-    <section className="section capabilities" aria-labelledby="skills-title"><div className="section-heading"><div><p className="eyebrow">04 / Working toolkit</p><h2 id="skills-title">Across the stack.</h2></div><p>React and Angular interfaces. Node.js and C# services. Python data and AI workflows. Architecture, accessibility, and delivery across them.</p></div><div className="skill-grid">{skillGroups.map(group => <article key={group.name}><h3>{group.name}</h3><ul>{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div></section>
+    <section className="section capabilities" aria-labelledby="skills-title"><div className="section-heading"><div><p className="eyebrow">05 / Working toolkit</p><h2 id="skills-title">Across the stack.</h2></div><p>React and Angular interfaces. Node.js and C# services. Python data and AI workflows. Architecture, accessibility, and delivery across them.</p></div><div className="skill-grid">{skillGroups.map(group => <article key={group.name}><h3>{group.name}</h3><ul>{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div></section>
 
-    <section className="contact-panel" aria-labelledby="contact-title"><div><p className="eyebrow">Hiring or planning a project?</p><h2 id="contact-title">Let’s talk about<br /><em>the work.</em></h2></div><div className="contact-details"><p>I’m open to senior/staff engineering roles and selected consulting work. Tell me about your team, the product, and where you need someone to take ownership.</p><a className="contact-link" href={`mailto:${site.email}`}>Email Nicholas <Arrow /></a><div className="contact-social"><a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a href={site.links.github} target="_blank" rel="noreferrer">GitHub <Arrow /><span className="sr-only"> (opens in a new tab)</span></a></div></div></section>
+    <section className="contact-panel" aria-labelledby="contact-title"><div><p className="eyebrow">Hiring or planning a project?</p><h2 id="contact-title">Let’s talk about<br /><em>the work.</em></h2></div><div className="contact-details"><p>I’m available for contract work and open to senior/staff engineering roles. Tell me about your team, the product, and where you need someone to take ownership.</p><a className="contact-link" href={`mailto:${site.email}`}>Email Nicholas <Arrow /></a><div className="contact-social"><a href={site.links.upwork} target="_blank" rel="noreferrer">Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /><span className="sr-only"> (opens in a new tab)</span></a><a href={site.links.github} target="_blank" rel="noreferrer">GitHub <Arrow /><span className="sr-only"> (opens in a new tab)</span></a></div></div></section>
   </>;
 }
