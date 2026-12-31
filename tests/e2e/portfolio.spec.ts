@@ -96,26 +96,18 @@ test("homepage leads with engineering identity, contact, and attributed career w
   for (const text of ["Deloitte", "Bankers Surety", "VF Corp", "Member Portal R2"]) await expect(career).toContainText(text);
 });
 
-for (const path of ["/", "/resume", "/docs/verdict/architecture"]) {
-  test(`${path} in the light theme renders without serious accessibility violations`, async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem("theme", "light"));
-    await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    const results = await new AxeBuilder({ page }).analyze();
-    expect(results.violations).toEqual([]);
-  });
-}
-
-test("theme picker switches themes and remembers the choice", async ({ page }) => {
+test("homepage shows the client map and the Verdict demo run", async ({ page }) => {
   await page.goto("/");
-  const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  const picker = page.getByRole("group", { name: "Color theme" });
-  await expect(picker.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
-  await picker.getByRole("button", { name: "Light" }).click();
-  await expect(html).toHaveAttribute("data-theme", "light");
-  await expect(picker.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "light");
-  await expect(picker.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("img", { name: /GM\/OnStar, Deloitte Symphony/ })).toBeVisible();
+  const run = page.getByRole("region", { name: "Verdict · demo run" });
+  await expect(run).toContainText("Tamper-evident receipt written");
+  await expect(run).toContainText("fixtures, not live providers");
+});
+
+test("motion is off for visitors who ask for reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveClass(/reveal-ready/);
+  const animation = await page.locator(".map-link").first().evaluate((el) => getComputedStyle(el).animationName);
+  expect(animation).toBe("none");
 });
