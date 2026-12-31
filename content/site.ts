@@ -171,7 +171,7 @@ export const careerExperience = [
     highlights: [
       "Personally built most of the VF Corp Concierge MPOS software for brands including Vans, Timberland, and The North Face, then handled its deployment and rollout in Stabio, Switzerland.",
       "Built Sysco’s conversational ordering chatbot and presented it to a Sysco VP in Houston; owned Sysco’s inventory app and other core-services clients on AWS with Terraform.",
-      "Mentored developers, reviewed code, and coordinated delivery across client teams; recognized as Developer of the Month three consecutive months.",
+      "Mentored developers, reviewed code, and coordinated delivery across client teams; recognized as Developer of the Month more than ten times, including three consecutive months.",
     ],
   },
   {
