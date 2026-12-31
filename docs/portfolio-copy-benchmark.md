@@ -37,7 +37,7 @@ The configured search service was unavailable, and public search pages blocked a
 - Explicit senior-engineer headline; named AgileThought clients in the introduction.
 - Direct “Discuss a role” email action alongside the resume link.
 - Career summary shortened to 67 words; six-role chronology retained on resume routes.
-- Homepage experience now names Deloitte Symphony, Bankers Surety, VF Corp brands, Sysco, and Member Portal R2 with correct employer/client attribution.
+- Homepage experience now names Deloitte Symphony, Bankers Surety, VF Corp brands, Sysco, and Blue Cross with correct employer/client attribution.
 - Principles anchored to actual consulting, Bankers Surety delivery, and Mad Mobile mentoring work.
 - Project descriptions explain a problem and design choice; fixture, alpha, and incomplete-enforcement boundaries remain visible.
 - Verdict demo description now says it is included in the repository.
