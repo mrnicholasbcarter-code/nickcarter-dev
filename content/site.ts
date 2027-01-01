@@ -7,7 +7,9 @@ export const site = {
   email: "nick@nickcarter.dev",
   url: "https://nickcarter.dev",
   summary:
-    "I’m Nicholas Carter, a software engineer with 22 years across web, mobile, and backend development. I built GM/OnStar infotainment apps, led one of 19 Deloitte Symphony teams, and built most of VF Corp’s mobile point-of-sale software before rolling it out in Switzerland. Today I fix and ship AI workflows, API integrations, and full-stack applications.",
+    "I’m Nicholas Carter, a software engineer with 22 years across web, mobile, and backend development. I led one of 19 Scrum teams on Deloitte’s Symphony audit platform, built the whole front end of Blue Cross Blue Shield of Michigan’s member app, and built most of VF Corporation’s mobile point-of-sale software before rolling it out in Switzerland. Today I build infrastructure for AI coding agents, run my own inference servers, and ship API integrations and full-stack applications.",
+  resumeSummary:
+    "Senior software engineer with 22 years of experience building production systems for Deloitte, GM/OnStar, Blue Cross Blue Shield of Michigan, Sysco, and VF Corporation. Creator of Verdict, an open-source control plane that governs which AI models coding agents may use, verifies their work, and records every decision. Current work covers LLM APIs, Model Context Protocol (MCP), model evaluation, and two self-hosted inference servers, alongside React and TypeScript front ends and Python and .NET services.",
   links: {
     github: "https://github.com/mrnicholasbcarter-code",
     linkedin: "https://www.linkedin.com/in/nicholas-carter-dev",
@@ -34,12 +36,12 @@ export const projects: Project[] = [
     blurb:
       "A goal goes in; a verified, independently reviewed, receipted change comes out. Verdict plans a DAG, admits models, runs parallel workers with same-node failover, verifies ownership and checks, runs an independent review, then writes a tamper-evident receipt.",
     proof:
-      "Credential-free demo with injected worker faults and a reroute to another model, ending in a verified receipt. It uses fixtures, not live providers.",
+      "Version 1.0.0 is on PyPI and in active development. The credential-free demo injects worker faults, reroutes to another model, and ends in a verified receipt. It uses fixtures, not live providers.",
     href: "https://github.com/mrnicholasbcarter-code/verdict-core",
     docsHref: "/docs/verdict",
     caseStudyHref:
       "https://github.com/mrnicholasbcarter-code/verdict-core/blob/main/docs/portfolio/VERDICT_PROOF_CASE_STUDY.md",
-    tags: ["Python", "control plane", "receipts", "failover"],
+    tags: ["Python", "MCP", "control plane", "receipts", "failover"],
     featured: true,
   },
   {
@@ -77,19 +79,19 @@ export const projects: Project[] = [
 export const skillGroups = [
   {
     name: "AI & data engineering",
-    skills: ["Python & SQL", "PostgreSQL & Redis", "Data pipelines & replay", "LightGBM & model inference", "Feature engineering", "LLM routing & governance"],
+    skills: ["LLM APIs & AI agents", "Model Context Protocol (MCP)", "Model evaluation & governance", "Self-hosted inference", "Python & SQL", "PostgreSQL & Redis", "Data pipelines & replay", "LightGBM & feature engineering"],
   },
   {
     name: "Backend & APIs",
-    skills: ["C#", "Node.js, Express & Koa", "FastAPI & AsyncIO", "REST & GraphQL", "WebSockets", "Typed contracts & integrations"],
+    skills: ["C#, .NET & ASP.NET Core", "Microservices & domain-driven design", "SQL Server & Entity Framework", "Node.js, Express & Koa", "FastAPI & AsyncIO", "REST & GraphQL", "WebSockets", "Typed contracts & integrations"],
   },
   {
     name: "Full-stack & mobile",
-    skills: ["JavaScript & TypeScript", "React & React Native", "Angular (1 through 17)", "HTML & CSS", "Responsive UI & WCAG", "CMS & e-commerce"],
+    skills: ["JavaScript & TypeScript", "React, Next.js & React Native", "Angular (1 through 17)", "HTML & CSS", "Mobile app development", "Responsive UI & WCAG", "Jest & Cypress", "CMS & e-commerce"],
   },
   {
     name: "Platform & leadership",
-    skills: ["AWS, Azure & GCP", "CI/CD, Jenkins & SonarQube gates", "Solution architecture", "Client & stakeholder collaboration", "Code review & mentoring", "Agile delivery & release support"],
+    skills: ["AWS, Azure & GCP", "Docker", "CI/CD, Jenkins & SonarQube gates", "Solution architecture", "Technical leadership", "Code review & mentoring", "Client & stakeholder collaboration", "Agile delivery & release support"],
   },
 ] as const;
 
@@ -125,41 +127,60 @@ export const engineeringPrinciples = [
 
 export const resumeVariants = [
   { slug: "general", label: "General", focus: "22 years across automotive, healthcare, retail, enterprise consulting, technical leadership, and AI infrastructure" },
-  { slug: "data-ai", label: "Data & AI", focus: "Python, SQL, real-time pipelines, ML training and inference, and AI model governance" },
+  { slug: "data-ai", label: "Data & AI", focus: "LLM APIs, MCP, model evaluation and governance, self-hosted inference, Python, SQL, and real-time pipelines" },
   { slug: "full-stack", label: "Full Stack", focus: "React, Angular, Node.js, C#, accessible web and mobile experiences, and end-to-end delivery" },
 ] as const;
 
 export const careerSummary =
-  "My career started with CMS, e-commerce, and interactive web applications. Since then, I’ve worked on GM infotainment, healthcare member portals, retail point-of-sale systems, and enterprise platforms. I’ve been a hands-on developer, a team lead, and a consultant working directly with clients. The common thread is connecting the user experience to the services and delivery work behind it. My current AI and data projects build on that foundation.";
+  "My career started with CMS, e-commerce, and interactive web applications. Since then, I’ve built a county snowplow map that won a national award and worked on GM’s in-car apps, healthcare member products, retail point-of-sale systems, and enterprise audit software. I’ve been a hands-on developer, a team lead, and a consultant working directly with clients. The common thread is connecting the user experience to the services and delivery work behind it. My current work on AI agents, model evaluation, and self-hosted inference builds on that foundation.";
 
-export const careerExperience = [
+export type CareerEntry = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  /** How many highlights, from the top, the role-specific resumes and their PDFs show. The /resume page shows all of them. */
+  printed: number;
+  summary: string;
+  highlights: string[];
+};
+
+export const careerExperience: CareerEntry[] = [
   {
-    company: "Verdict / Independent",
-    role: "Independent Engineer — AI Infrastructure & Data Systems",
-    period: "2023 – Present",
-    location: "Florida",
-    summary: "Build AI developer infrastructure and data systems, plus Angular 17 front ends on client contracts (2024–2025).",
+    company: "Verdict",
+    role: "Independent Software Engineer",
+    period: "Dec 2023 – Present",
+    location: "Remote",
+    printed: 5,
+    summary: "Building Verdict, an open-source Python and MCP control plane that decides which models AI coding agents may use. Also running self-hosted AI inference, and built Angular 17 front ends on client contracts (2024–2025).",
     highlights: [
-      "Designed and shipped Verdict, a Python-first LLM control plane with TypeScript integrations, explicit eligibility checks, decision receipts, replay, and failover workflows.",
-      "Built CLI and API workflows for catalog qualification, routing, simulation, benchmarking, health probing, and compatibility checks.",
-      "Developed a paper-first trading and ML platform with real-time market data, PostgreSQL/Redis persistence, LightGBM training, FastAPI inference, and React and terminal dashboards.",
-      "Maintain automated tests, typing, linting, security scans, build and install checks, and cross-language contract checks across repositories.",
-      "Client contract work (2024–2025): built Angular 17 front ends using signals, standalone components, typed reactive forms, and Angular Material, with Jest and Cypress tests.",
+      "Model governance: Verdict checks live health, account, and quota data before a model can run, and records a reason for every model it excludes.",
+      "Agent orchestration: Verdict splits a goal into tasks, runs coding agents in parallel, and reassigns work to another approved model after a rate limit, timeout, or failed test. A separate reviewer must approve the result before a tamper-evident receipt is written.",
+      "LLM APIs and evaluation: Routed every model call through an OpenAI-compatible gateway, and built the tool-use checks models must pass before approval, plus benchmarks against a baseline.",
+      "Self-hosted inference: Operates two private AI inference servers.",
+      "Data and ML platform: Built a paper-first trading platform with real-time market data, PostgreSQL and Redis, LightGBM training, FastAPI inference, and React and terminal dashboards.",
+      "Developer tools: Verdict also serves as a model endpoint for tools such as Claude Code, Codex, and Cursor, with CLI and API workflows for routing, simulation, benchmarking, and health checks.",
+      "Prediction-market SDK: Developed an open-source Python library for market data, with typed Kalshi API workflows and WebSocket connections that recover automatically.",
+      "Quality: Maintains automated tests, typing, linting, security scans, and cross-language contract checks across repositories.",
+      "Client work (2024–2025): Delivered Angular 17 front ends using signals, standalone components, typed reactive forms, and Angular Material, with Jest and Cypress tests.",
     ],
   },
   {
     company: "AgileThought",
-    role: "Senior Consultant · Team Lead",
+    role: "Senior Full Stack Web Developer / Senior Consultant",
     period: "Jan 2018 – Nov 2023",
     location: "Tampa / St. Petersburg, FL",
-    summary: "Led one of 19 Deloitte Symphony teams, owned the React work on its ML-enabled Our Plan module, and built Bankers Surety’s platform end to end, leading the client relationship as well as development.",
+    printed: 5,
+    summary: "Led one of 19 Scrum teams on Symphony, the project behind Deloitte’s award-winning Omnia audit platform. Also delivered an insurance bond platform for Bankers Surety end to end in about four months.",
     highlights: [
-      "Owned the React implementation of Our Plan, a Deloitte Symphony module that used machine learning to derive audit controls across industries, and contributed to its C# backend, database, and DevOps work.",
-      "Built Bankers Surety’s insurance bond platform end to end in about four months: C# services, Entity Framework, Angular UI, integrations, Azure, and pipelines.",
-      "Team lead on Deloitte’s Symphony platform and owner of its React component library across three major versions.",
-      "On a legacy integration migration, mapped endpoint contracts into C# and SQL, derived types from the endpoints, and generated test cases matching each signature, writing failing tests before the implementation.",
-      "Supported architecture and implementation planning, code review, defect resolution, production troubleshooting, and release delivery.",
-      "Applied responsive design, accessibility, and cross-browser practices to long-lived enterprise applications.",
+      "Machine learning module: Owned React development for Our Plan, which derives audit controls by industry, and contributed to its C# backend, database, and DevOps.",
+      "Bankers Surety: Built every layer, including C# services, Entity Framework, the Angular interface, integrations, Azure, and CI/CD pipelines. Led the client relationship.",
+      "Component library: Owned Symphony’s React component library through three major versions of the Azure-based platform.",
+      "Microservices and Azure: Built ASP.NET Core services using domain-driven design, NHibernate, Dapper, and SQL Server. Ran background processing on Azure Functions and WebJobs, connected services through Service Bus and Storage queues, and traced production issues in Application Insights.",
+      "Leadership: Reviewed code, mentored developers, and received perfect annual performance reviews.",
+      "Audit data: Contributed to the services that let audit teams collaborate, share and copy engagement data, and carry it forward between audits, including the move from version 3 to version 4.",
+      "Legacy migration: Mapped existing endpoint contracts into C# and SQL, derived types from the endpoints, and generated a matching test for each, writing failing tests before the implementation.",
+      "Internal tools: Built a React and Next.js application with multi-factor authentication.",
     ],
   },
   {
@@ -167,23 +188,32 @@ export const careerExperience = [
     role: "Senior Software Developer, Team Lead",
     period: "Jul 2016 – Jan 2018",
     location: "Tampa, FL",
-    summary: "Built most of VF Corp’s Concierge mobile point-of-sale software and handled its deployment and rollout in Stabio, Switzerland; built Sysco’s conversational ordering chatbot; led teams of up to 10.",
+    printed: 4,
+    summary: "Led teams of up to 10 developers delivering mobile software for VF Corporation, Sysco, and other clients. Became one of the company’s leads within about two months of joining.",
     highlights: [
-      "Personally built most of the VF Corp Concierge MPOS software for brands including Vans, Timberland, and The North Face, then handled its deployment and rollout in Stabio, Switzerland.",
-      "Built Sysco’s conversational ordering chatbot and presented it to a Sysco VP in Houston; owned Sysco’s inventory app and other core-services clients on AWS with Terraform.",
-      "Mentored developers, reviewed code, and coordinated delivery across client teams; recognized as Developer of the Month more than ten times, including three consecutive months.",
+      "VF Corporation: Built most of the Concierge mobile point-of-sale software for European brands including The North Face, Timberland, and Vans. Deployed it and ran the rollout on site in Stabio, Switzerland.",
+      "Sysco apps: Owned MySysco Inventory from development through deployment. Senior developer on MySysco Order, the app restaurants used to place and track orders, released on the app stores.",
+      "Conversational ordering: Built a chatbot that takes customer orders in conversation and presented it to a Sysco vice president.",
+      "Recognition: Developer of the Month more than ten times, including three consecutive months.",
+      "Technologies: Node.js, Koa, GraphQL, React, React Native, and AWS with Terraform.",
     ],
   },
   {
     company: "Blue Cross Blue Shield of Michigan",
-    role: "Senior Web Developer / Senior Web Designer",
+    role: "Senior Web Designer / Developer",
     period: "Oct 2013 – Jul 2016",
     location: "Detroit, MI",
-    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work.",
+    printed: 4,
+    summary: "Lead and sole front-end developer, responsible for all front-end and mobile work across the company: the member mobile app, member website, retail site, agent portal, internal support app, CMS, and the component library behind them.",
     highlights: [
-      "Received the one-time 1% Award, which required sign-off from three vice presidents, for work across five concurrent projects, plus a Team Project Award.",
-      "Built responsive interfaces and reusable front-end patterns with Backbone, jQuery, Adobe CQ/CMS, HTML5, and CSS3.",
-      "Partnered with UX, product, content, and engineering teams on WCAG accessibility, cross-browser support, and maintainability.",
+      "Member mobile app: Built the whole front end of the BCBSM app, including digital ID cards, claims, and doctor search. Released on the App Store and Google Play in May 2016 and still live, with more than 500,000 Google Play downloads.",
+      "Architecture: Co-designed a way to encode plan information into a UUID and decode it consistently across Member Portal R2. Replaced a far more complex design and saved about six months of rework.",
+      "Accumulators: Sole developer of deductible and out-of-pocket tracking for the member mobile site and app, working with the product owner.",
+      "Accessibility: Built to WCAG standards and began an organization-wide rollout of screen reader support, ARIA, and tab order to meet Affordable Care Act accessibility rules.",
+      "Recognition: 1% Award, approved by three vice presidents, for work across five concurrent projects. Individual Contribution Award for Member Portal R2, and a Team Project Award.",
+      "Website awards: The public and Medicare websites won three WebAwards in 2014 and 2015, a 2015 ClearMark Award, and two Digital Health Awards.",
+      "Component library: Built the library and responsive interfaces in Backbone.js, jQuery, and Adobe CQ.",
+      "Deployments: Handled every deployment for Corporate Marketing and Customer Experience, and contributed to DevOps and core backend services.",
     ],
   },
   {
@@ -191,26 +221,82 @@ export const careerExperience = [
     role: "Senior Software Developer",
     period: "Mar 2013 – Jul 2013",
     location: "Detroit, MI (Contract)",
-    summary: "Built GM/OnStar infotainment applications, contributed to the platform SDK, and wrote the rotary-controller interface.",
+    printed: 3,
+    summary: "Developed in-vehicle infotainment software for GM/OnStar, working with one of OnStar’s original architects, on the Panasonic head unit behind Chevrolet MyLink and the Bosch unit behind Cadillac CUE.",
     highlights: [
-      "Built three infotainment applications, contributed substantially to the SDK, and wrote the rotary-controller interface.",
-      "Worked with HTML5, Angular, Node.js, WebSockets, and SOAP service integrations.",
-      "Supported QA and release tooling, defect triage, and cross-platform troubleshooting.",
+      "SDK: Contributed substantially to the SDK that let outside developers build apps for GM head units. More than 1,800 developers had signed up by May 2013.",
+      "In-car apps and interface: Worked on the infotainment apps, including the weather app and the in-car app store. Wrote the themes for each GM brand, the rotary controller interface, and part of the code that resized text for translated screens.",
+      "Platform security: Member of the team that wrote a custom WebKit-based browser to run the apps, which kept critical vehicle data and connections away from the SDK and every other layer.",
+      "Remote development: Built a WebSocket connection to the head units that allowed wireless development outside the Faraday cage lab, and contributed to the emulator that later replaced it.",
+      "APIs and deployment: Responsible for the APIs and for deployments direct to GM’s factories. Supported QA, release tooling, and cross-platform troubleshooting.",
+      "Technologies: AngularJS, Node.js, HTML5, WebSockets, and SOAP services.",
     ],
   },
   {
-    company: "Wayne County • Motor City Interactive • Enlighten • Summit Sports",
-    role: "Earlier Engineering Roles",
-    period: "2004 – 2012",
-    location: "Michigan",
-    summary: "Built the foundation of my career across CMS, intranet and portal, e-commerce, and interactive web applications.",
+    company: "Wayne County, Michigan",
+    role: "Front-End Developer / Applications Analyst",
+    period: "Dec 2010 – Aug 2012",
+    location: "Detroit, MI",
+    printed: 2,
+    summary: "Built Wayne County Compass, the public map that shows residents where the county’s snowplows are and which roads have been cleared.",
     highlights: [
-      "At Summit Sports, was responsible for six e-commerce sites on a PHP/MySQL/Apache Linux stack.",
-      "Developed applications with JavaScript, PHP/MySQL, reusable UI components, and server-side integrations.",
-      "Worked with enterprise content-management platforms and publishing workflows.",
+      "Live data: Combined 149 plow and salt trucks, video from 18 of them, state traffic cameras, traffic flow, and weather radar on one map, with truck data refreshing every 10 seconds.",
+      "Recognition: Compass won the 2013 National Association of Counties Achievement Award, Best in Category for Transportation, and was covered at launch by CBS Detroit, Government Technology, and Government Fleet.",
+      "Web development: Built responsive web applications, improved accessibility and cross-browser support, and reduced page load times.",
     ],
   },
-] as const;
+  {
+    company: "Motor City Interactive",
+    role: "Interactive Engineer",
+    period: "2008 – 2009",
+    location: "Brighton, MI",
+    printed: 0,
+    summary: "Converted Photoshop designs into static websites at a pace of about one site per day for local businesses, including plastic surgeons and auto dealers.",
+    highlights: [],
+  },
+  {
+    company: "Enlighten",
+    role: "Back-End and Front-End Developer (Contract)",
+    period: "2008",
+    location: "Ann Arbor, MI",
+    printed: 0,
+    summary: "Worked on the Hunter Douglas website and iMagine Design Center, an interactive application that let shoppers preview window treatments in a room. The work later won a 2009 WebAward and a 2010 OMMA Award.",
+    highlights: [],
+  },
+  {
+    company: "Summit Sports",
+    role: "Back-End and Front-End Developer",
+    period: "2004 – 2006",
+    location: "Michigan",
+    printed: 0,
+    summary: "Responsible for six online stores built on X-Cart, including skis.com, for a Michigan ski and sporting goods retailer, on a PHP, MySQL, and Apache stack.",
+    highlights: [
+      "Inventory automation: Worked with Colin Kroll, a mentor who later co-founded Vine and HQ Trivia, to build a one-deal-at-a-time sales engine. It picked an overstocked item, discounted it, sold it until stock ran out, and moved to the next automatically.",
+    ],
+  },
+];
+
+export type Award = {
+  name: string;
+  /** Empty when the year isn't confirmed. */
+  year: string;
+  issuer: string;
+  note: string;
+  featured: boolean;
+};
+
+// Awards won by an employer or client say so; the rest were given to Nicholas.
+export const awards: Award[] = [
+  { name: "NACo Achievement Award, Best in Category", year: "2013", issuer: "National Association of Counties", note: "Awarded to Wayne County in the Transportation category for Compass, the public snowplow-tracking map. Role: developer of the application.", featured: true },
+  { name: "International Innovation Award", year: "2022", issuer: "Enterprise Asia", note: "Awarded to Deloitte for Omnia, its cloud-based audit platform. Role: led one of 19 Scrum teams through AgileThought.", featured: true },
+  { name: "Individual Contribution Award", year: "", issuer: "Blue Cross Blue Shield of Michigan", note: "For Member Portal R2, including an architecture change that saved about six months of rework.", featured: true },
+  { name: "1% Award", year: "", issuer: "Blue Cross Blue Shield of Michigan", note: "One-time internal award, approved by three vice presidents, for work across five concurrent projects.", featured: true },
+  { name: "Team Project Award", year: "", issuer: "Blue Cross Blue Shield of Michigan", note: "Internal award recognizing a team project.", featured: false },
+  { name: "Developer of the Month, more than ten times", year: "2016 – 2018", issuer: "Mad Mobile", note: "Includes three consecutive months.", featured: false },
+  { name: "WebAwards: public website (2014, 2015) and Medicare website (2015)", year: "2014 – 2015", issuer: "Web Marketing Association", note: "Awarded to Blue Cross Blue Shield of Michigan. Role: lead front-end developer.", featured: false },
+  { name: "ClearMark Award: Medicare website", year: "2015", issuer: "Center for Plain Language", note: "Awarded to Blue Cross Blue Shield of Michigan. Role: lead front-end developer.", featured: false },
+  { name: "Digital Health Awards, silver (2015) and bronze (2016): Medicare website", year: "2015 – 2016", issuer: "Digital Health Awards", note: "Awarded to Blue Cross Blue Shield of Michigan. Role: lead front-end developer.", featured: false },
+];
 
 export const education = {
   qualification: "High School Diploma, General Studies",
@@ -223,35 +309,35 @@ export const clientNames = ["GM / OnStar", "Deloitte Symphony", "Blue Cross Blue
 export const heroStats = [
   { value: "22", label: "years across web, mobile, and backend development" },
   { value: "19", label: "Deloitte Symphony teams; I led one" },
-  { value: "3", label: "GM/OnStar infotainment apps I built" },
+  { value: "500K+", label: "Google Play downloads of the Blue Cross member app; I built its whole front end" },
 ] as const;
 
 export const featuredWork = [
   {
     client: "GM / OnStar",
     context: "Automotive · Compuware",
-    summary: "Built GM/OnStar infotainment applications, contributed to the platform SDK, and wrote the rotary-controller interface.",
+    summary: "Worked on GM’s in-car apps and app store, contributed substantially to the SDK that let outside developers build for the car, and wrote the brand themes and rotary-controller interface.",
     image: "/work/01-automotive-infotainment-dark.jpg",
     alt: "Illustration of an in-vehicle display running three apps on a platform SDK, driven by a rotary controller.",
   },
   {
     client: "Deloitte Symphony",
     context: "Enterprise audit · AgileThought",
-    summary: "Led one of 19 Deloitte Symphony teams and owned the React implementation of Our Plan, a Symphony module that used machine learning to derive audit controls across industries.",
+    summary: "Led one of 19 Scrum teams on Symphony, the project behind Deloitte’s award-winning Omnia audit platform, and owned React development for Our Plan, the module that uses machine learning to derive audit controls by industry.",
     image: "/work/02-ml-audit-controls-dark.jpg",
     alt: "Illustration of an industry profile feeding a machine-learning model that suggests audit controls.",
   },
   {
     client: "VF Corporation",
     context: "Retail point of sale · Mad Mobile",
-    summary: "Built most of VF Corp’s Concierge mobile point-of-sale software for brands including Vans, Timberland, and The North Face, then handled its deployment and rollout in Stabio, Switzerland.",
+    summary: "Built most of VF Corporation’s Concierge mobile point-of-sale software for European brands including The North Face, Timberland, and Vans, then deployed it and ran the rollout on site in Stabio, Switzerland.",
     image: "/work/06-retail-mobile-pos-dark.jpg",
     alt: "Illustration of a handheld point-of-sale app connected to store services.",
   },
   {
     client: "Blue Cross Blue Shield of Michigan",
     context: "Healthcare",
-    summary: "Responsible for the redesign, rebuild, and implementation of the member mobile app, member website, retail site, agent portal, internal support app, and CMS, plus DevOps and core backend services work.",
+    summary: "Lead and sole front-end developer across the member website, retail site, agent portal, internal support app, and CMS. Built the whole front end of the member mobile app, which has more than 500,000 Google Play downloads.",
     image: "/work/05-healthcare-member-agent-retail-dark.jpg",
     alt: "Illustration of member, agent, and retail products sharing core services and a DevOps pipeline.",
   },
@@ -268,4 +354,4 @@ export const verdictRun = [
   { step: "receipt", text: "Tamper-evident receipt written", done: true },
 ] as const;
 
-export const stackHighlights = ["React", "Angular", "TypeScript", "Node.js", "C#", "Python", "FastAPI", "PostgreSQL", "AWS, Azure & GCP", "LLM routing"] as const;
+export const stackHighlights = ["React", "Angular", "TypeScript", "Node.js", "C#", "Python", "FastAPI", "PostgreSQL", "AWS, Azure & GCP", "LLM APIs", "MCP"] as const;

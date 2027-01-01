@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { careerExperience, careerSummary, education, projects, resumeVariants, site, skillGroups } from "@/content/site";
+import { awards, careerExperience, careerSummary, education, projects, resumeVariants, site, skillGroups } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Resume",
@@ -16,7 +16,7 @@ export default function ResumePage() {
         <p className="eyebrow">Professional experience</p>
         <h1>{site.name}</h1>
         <p className="resume-title">{site.title}</p>
-        <p className="lede">{site.summary}</p>
+        <p className="lede">{site.resumeSummary}</p>
         <div className="resume-meta"><span>{site.location}</span><span>{site.availability}</span></div>
         <div className="actions no-print"><a className="button button-primary" href={`mailto:${site.email}`}>Email</a><a className="button button-secondary" href={site.links.upwork} target="_blank" rel="noreferrer">Upwork <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><a className="button button-secondary" href={site.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><a className="button button-secondary" href={site.links.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a></div>
       </section>
@@ -33,7 +33,12 @@ export default function ResumePage() {
 
       <section className="section resume-section" aria-labelledby="career-experience">
         <p className="eyebrow">Professional experience</p><h2 id="career-experience">A career in software delivery.</h2>
-        <div className="experience-list">{careerExperience.map((experience) => <article key={`${experience.company}-${experience.period}`}><div><p className="project-eyebrow">{experience.period}</p><h3>{experience.company}</h3><p>{experience.role}</p><p className="muted">{experience.location}</p></div><div><p>{experience.summary}</p><ul>{experience.highlights.map((highlight) => <li key={highlight}><p>{highlight}</p></li>)}</ul></div></article>)}</div>
+        <div className="experience-list">{careerExperience.map((experience) => <article key={`${experience.company}-${experience.period}`}><div><p className="project-eyebrow">{experience.period}</p><h3>{experience.company}</h3><p>{experience.role}</p><p className="muted">{experience.location}</p></div><div><p>{experience.summary}</p>{experience.highlights.length > 0 ? <ul>{experience.highlights.map((highlight) => <li key={highlight}><p>{highlight}</p></li>)}</ul> : null}</div></article>)}</div>
+      </section>
+
+      <section className="section resume-section" aria-labelledby="resume-awards">
+        <p className="eyebrow">Recognition</p><h2 id="resume-awards">Honors and awards.</h2>
+        <div className="experience-list">{awards.map((award) => <article key={award.name}><div>{award.year ? <p className="project-eyebrow">{award.year}</p> : null}<h3>{award.name}</h3></div><div><p>{award.issuer}</p><p className="muted">{award.note}</p></div></article>)}</div>
       </section>
 
       <section className="section resume-section" aria-labelledby="project-experience">
