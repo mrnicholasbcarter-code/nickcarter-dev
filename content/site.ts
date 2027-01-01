@@ -225,7 +225,7 @@ export const careerExperience: CareerEntry[] = [
     summary: "Developed in-vehicle infotainment software for GM/OnStar, working with one of OnStar’s original architects, on the Panasonic head unit behind Chevrolet MyLink and the Bosch unit behind Cadillac CUE.",
     highlights: [
       "SDK: Contributed substantially to the SDK that let outside developers build apps for GM head units. More than 1,800 developers had signed up by May 2013.",
-      "In-car apps and interface: Worked on the infotainment apps, including the weather app and the in-car app store. Wrote the themes for each GM brand, the rotary controller interface, and part of the code that resized text for translated screens.",
+      "In-car apps and interface: Built three infotainment apps, assisted with the weather app, and worked on the in-car app store. Wrote the themes for each GM brand, the rotary controller interface, and part of the code that resized text for translated screens.",
       "Platform security: Member of the team that wrote a custom WebKit-based browser to run the apps, which kept critical vehicle data and connections away from the SDK and every other layer.",
       "Remote development: Built a WebSocket connection to the head units that allowed wireless development outside the Faraday cage lab, and contributed to the emulator that later replaced it.",
       "APIs and deployment: Responsible for the APIs and for deployments direct to GM’s factories. Supported QA, release tooling, and cross-platform troubleshooting.",
@@ -316,7 +316,7 @@ export const featuredWork = [
   {
     client: "GM / OnStar",
     context: "Automotive · Compuware",
-    summary: "Worked on GM’s in-car apps and app store, contributed substantially to the SDK that let outside developers build for the car, and wrote the brand themes and rotary-controller interface.",
+    summary: "Built three of GM’s in-car infotainment apps, worked on its app store, contributed substantially to the SDK that let outside developers build for the car, and wrote the brand themes and rotary-controller interface.",
     image: "/work/01-automotive-infotainment-dark.jpg",
     alt: "Illustration of an in-vehicle display running three apps on a platform SDK, driven by a rotary controller.",
   },
