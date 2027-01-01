@@ -47,6 +47,6 @@ test("no page claims a UI lead title", () => {
 
 test("career facts match LinkedIn and retired claims stay out", () => {
   const content = readFileSync("content/site.ts", "utf8");
-  for (const fact of ["Dec 2023 – Present", "two private AI inference servers", "Wayne County Compass", "MySysco Inventory", "500,000 Google Play downloads", "Individual Contribution Award", "Enlighten", "Motor City Interactive", "Summit Sports"]) assert.ok(content.includes(fact), fact);
-  for (const retired of ["Vanity Fair", "three infotainment", "Kubernetes"]) assert.equal(source.includes(retired), false, retired);
+  for (const fact of ["Dec 2023 – Present", "two private AI inference servers", "Wayne County Compass", "MySysco Inventory", "500,000 Google Play downloads", "Individual Contribution Award", "Built three infotainment apps", "Enlighten", "Motor City Interactive", "Summit Sports"]) assert.ok(content.includes(fact), fact);
+  for (const retired of ["Vanity Fair", "Kubernetes"]) assert.equal(source.includes(retired), false, retired);
 });
