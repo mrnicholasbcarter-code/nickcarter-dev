@@ -1,0 +1,90 @@
+name: Resume PDFs
+
+# Rebuilds the three resume PDFs whenever something they are printed from
+# changes. Pull requests only build them, as a check with a downloadable
+# artifact. On main, the new files are committed to public/resumes.
+on:
+  push:
+    branches: [main]
+    paths: &resume_inputs
+      - "content/**"
+      - "app/resume/**"
+      - "app/layout.tsx"
+      - "app/globals.css"
+      - "scripts/generate-resume-pdfs.mjs"
+      - "tests/resume-pdfs.test.mjs"
+      - ".github/workflows/resume-pdfs.yml"
+  pull_request:
+    paths: *resume_inputs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resume-pdfs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run resumes:pdf
+      - run: node --test tests/resume-pdfs.test.mjs
+      - name: Report page counts
+        run: |
+          sudo apt-get install -y -qq poppler-utils > /dev/null
+          for file in public/resumes/*.pdf; do
+            echo "- $(basename "$file"): $(pdfinfo "$file" | awk '/^Pages/ {print $2}') pages"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdfs
+          path: public/resumes/*.pdf
+          if-no-files-found: error
+
+  publish:
+    # Only this job can write to the repository, and it runs no project code.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: resume-pdfs
+          path: new-pdfs
+      - name: Commit the PDFs that changed
+        run: |
+          # Every build stamps a new date, so compare the files without it.
+          fingerprint() {
+            [ -f "$1" ] && LC_ALL=C sed -E 's#/(CreationDate|ModDate) \(D:[^)]*\)##g' "$1" | sha256sum
+          }
+          for file in new-pdfs/*.pdf; do
+            target="public/resumes/$(basename "$file")"
+            if [ "$(fingerprint "$file")" != "$(fingerprint "$target")" ]; then
+              cp "$file" "$target"
+            fi
+          done
+          rm -r new-pdfs
+          git add public/resumes
+          if git diff --cached --quiet; then
+            echo "The PDFs are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate resume PDFs"
+          git pull --rebase origin main
+          git push origin HEAD:main

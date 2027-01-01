@@ -37,5 +37,6 @@ The existing public Vercel URL is `https://nickcarter-dev.vercel.app`. Durable p
 - Contact address nick@nickcarter.dev forwards through Cloudflare Email Routing (verified 2026-09-28).
 - The role-focused web resumes are print-friendly and use stable routes.
 - General, Data & AI, and Full-Stack resumes are available as stable web views and generated PDF downloads.
+- The PDFs in `public/resumes` are rebuilt by the `Resume PDFs` workflow after a resume change reaches `main`. To build them by hand, run `npm run resumes:pdf`.
 - Employment history remains withheld until a verified source is available.
 - Verdict claims distinguish credential-free fixture proof from live-provider or production claims.
