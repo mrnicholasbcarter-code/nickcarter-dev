@@ -78,8 +78,10 @@ export default function HomePage() {
       <p className="body-large">{careerSummary}</p>
       <p className="work-subhead">Recent roles</p>
       <div className="experience-list">{careerExperience.slice(1, 4).map((role) => <article key={role.company}><div><p className="project-eyebrow">{role.period}</p><h3>{role.company}</h3><p>{role.role}</p></div><div><p>{role.summary}</p></div></article>)}</div>
-      <p className="work-subhead">Recognition</p>
-      <div className="experience-list">{awards.filter((award) => award.featured).map((award) => <article key={award.name}><div>{award.year ? <p className="project-eyebrow">{award.year}</p> : null}<h3>{award.name}</h3><p>{award.issuer}</p></div><div><p>{award.note}</p></div></article>)}</div>
+      <section aria-labelledby="recognition-title">
+        <p className="work-subhead" id="recognition-title">Recognition</p>
+        <div className="experience-list">{awards.filter((award) => award.featured).map((award) => <article key={award.name}><div>{award.year ? <p className="project-eyebrow">{award.year}</p> : null}<h3>{award.name}</h3><p>{award.issuer}</p></div><div><p>{award.note}</p></div></article>)}</div>
+      </section>
       <div className="actions"><Link className="text-link" href="/resume">View my full career & resume <Arrow /></Link></div>
     </section>
 

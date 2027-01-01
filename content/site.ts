@@ -152,7 +152,7 @@ export const careerExperience: CareerEntry[] = [
     period: "Dec 2023 – Present",
     location: "Remote",
     printed: 5,
-    summary: "Building Verdict, an open-source Python and MCP control plane that decides which models AI coding agents may use. Also running self-hosted AI inference and delivering client projects.",
+    summary: "Building Verdict, an open-source Python and MCP control plane that decides which models AI coding agents may use. Also running self-hosted AI inference, and built Angular 17 front ends on client contracts (2024–2025).",
     highlights: [
       "Model governance: Verdict checks live health, account, and quota data before a model can run, and records a reason for every model it excludes.",
       "Agent orchestration: Verdict splits a goal into tasks, runs coding agents in parallel, and reassigns work to another approved model after a rate limit, timeout, or failed test. A separate reviewer must approve the result before a tamper-evident receipt is written.",
