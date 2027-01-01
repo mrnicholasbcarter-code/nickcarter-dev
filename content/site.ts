@@ -7,9 +7,9 @@ export const site = {
   email: "nick@nickcarter.dev",
   url: "https://nickcarter.dev",
   summary:
-    "I’m Nicholas Carter, a software engineer with 22 years across web, mobile, and backend development. I led one of 19 Scrum teams on Deloitte’s Symphony audit platform, built the whole front end of Blue Cross Blue Shield of Michigan’s member app, and built most of VF Corporation’s mobile point-of-sale software before rolling it out in Switzerland. Today I build infrastructure for AI coding agents, run my own inference servers, and ship API integrations and full-stack applications.",
+    "I’m Nicholas Carter, a software engineer with more than 15 years across web, mobile, and backend development. I led one of 19 Scrum teams on Deloitte’s Symphony audit platform, built the whole front end of Blue Cross Blue Shield of Michigan’s member app, and built most of VF Corporation’s mobile point-of-sale software before rolling it out in Switzerland. Today I build infrastructure for AI coding agents, run my own inference servers, and ship API integrations and full-stack applications.",
   resumeSummary:
-    "Senior software engineer with 22 years of experience building production systems for Deloitte, GM/OnStar, Blue Cross Blue Shield of Michigan, Sysco, and VF Corporation. Creator of Verdict, an open-source control plane that governs which AI models coding agents may use, verifies their work, and records every decision. Current work covers LLM APIs, Model Context Protocol (MCP), model evaluation, and two self-hosted inference servers, alongside React and TypeScript front ends and Python and .NET services.",
+    "Senior software engineer with more than 15 years of experience building production systems for Deloitte, GM/OnStar, Blue Cross Blue Shield of Michigan, Sysco, and VF Corporation. Creator of Verdict, an open-source control plane that governs which AI models coding agents may use, verifies their work, and records every decision. Current work covers LLM APIs, Model Context Protocol (MCP), model evaluation, and two self-hosted inference servers, alongside React and TypeScript front ends and Python and .NET services.",
   links: {
     github: "https://github.com/mrnicholasbcarter-code",
     linkedin: "https://www.linkedin.com/in/nicholas-carter-dev",
@@ -126,7 +126,7 @@ export const engineeringPrinciples = [
 ] as const;
 
 export const resumeVariants = [
-  { slug: "general", label: "General", focus: "22 years across automotive, healthcare, retail, enterprise consulting, technical leadership, and AI infrastructure" },
+  { slug: "general", label: "General", focus: "More than 15 years across automotive, healthcare, retail, enterprise consulting, technical leadership, and AI infrastructure" },
   { slug: "data-ai", label: "Data & AI", focus: "LLM APIs, MCP, model evaluation and governance, self-hosted inference, Python, SQL, and real-time pipelines" },
   { slug: "full-stack", label: "Full Stack", focus: "React, Angular, Node.js, C#, accessible web and mobile experiences, and end-to-end delivery" },
 ] as const;
@@ -307,7 +307,7 @@ export const education = {
 export const clientNames = ["GM / OnStar", "Deloitte Symphony", "Blue Cross Blue Shield of Michigan", "VF Corporation", "Sysco"] as const;
 
 export const heroStats = [
-  { value: "22", label: "years across web, mobile, and backend development" },
+  { value: "15+", label: "years across web, mobile, and backend development" },
   { value: "19", label: "Deloitte Symphony teams; I led one" },
   { value: "500K+", label: "Google Play downloads of the Blue Cross member app; I built its whole front end" },
 ] as const;

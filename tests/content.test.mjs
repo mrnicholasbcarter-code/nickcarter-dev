@@ -36,7 +36,7 @@ test("public copy keeps project limits without internal launch notes", () => {
 
 test("career copy represents the supplied resumes without private contact details", () => {
   const content = readFileSync("content/site.ts", "utf8");
-  for (const name of ["22 years", "AgileThought", "Mad Mobile", "Blue Cross Blue Shield of Michigan", "Compuware", "Wayne County", "Lakeland High School"]) assert.ok(content.includes(name), name);
+  for (const name of ["more than 15 years", "AgileThought", "Mad Mobile", "Blue Cross Blue Shield of Michigan", "Compuware", "Wayne County", "Lakeland High School"]) assert.ok(content.includes(name), name);
   assert.equal(source.includes("941-248-4178"), false);
   assert.equal(source.includes("This project-based profile"), false);
 });
@@ -48,5 +48,5 @@ test("no page claims a UI lead title", () => {
 test("career facts match LinkedIn and retired claims stay out", () => {
   const content = readFileSync("content/site.ts", "utf8");
   for (const fact of ["Dec 2023 – Present", "two private AI inference servers", "Wayne County Compass", "MySysco Inventory", "500,000 Google Play downloads", "Individual Contribution Award", "Built three infotainment apps", "Enlighten", "Motor City Interactive", "Summit Sports"]) assert.ok(content.includes(fact), fact);
-  for (const retired of ["Vanity Fair", "Kubernetes"]) assert.equal(source.includes(retired), false, retired);
+  for (const retired of ["22 years", "Vanity Fair", "Kubernetes"]) assert.equal(source.includes(retired), false, retired);
 });
