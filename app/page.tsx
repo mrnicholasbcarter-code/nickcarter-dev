@@ -39,7 +39,7 @@ export default function HomePage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
     <section className="intro" aria-labelledby="hero-title">
       <div className="intro-copy">
-        <p className="intro-label">{"// "}Senior software engineer · 22 years · Sarasota, FL</p>
+        <p className="intro-label">{"// "}Senior software engineer · 15+ years · Sarasota, FL</p>
         <h1 id="hero-title">Senior engineer. <em>Across the stack.</em></h1>
         <p className="lede">{site.summary}</p>
         <div className="intro-actions">
@@ -50,7 +50,7 @@ export default function HomePage() {
       </div>
       <figure className="intro-map">
         <ClientMap />
-        <figcaption>fig. 01 — 22 years, one engineer</figcaption>
+        <figcaption>fig. 01 — 15+ years, one engineer</figcaption>
       </figure>
     </section>
 
@@ -71,7 +71,7 @@ export default function HomePage() {
           <div className="tile-media"><Image src={work.image} alt={work.alt} width={1200} height={900} sizes={index === 0 ? "(max-width: 700px) 100vw, 40vw" : "(max-width: 700px) 100vw, 30vw"} /></div>
           <div className="tile-body"><p className="tile-label">0{index + 1} · {work.context}</p><h3>{work.client}</h3><p>{work.summary}</p></div>
         </li>)}
-        <li className="tile tile-stat" data-reveal><strong>{heroStats[0].value}</strong><p>{heroStats[0].label}</p><span className="tile-label">2004 — 2026</span></li>
+        <li className="tile tile-stat" data-reveal><strong>{heroStats[0].value}</strong><p>{heroStats[0].label}</p><span className="tile-label">Experience</span></li>
         <li className="tile tile-stack" data-reveal><p className="tile-label">Stack</p><ul aria-label="Main technologies">{stackHighlights.map((item) => <li key={item}>{item}</li>)}</ul></li>
         <li className="tile tile-cta" data-reveal><p className="tile-label">{site.availability}</p><a href={site.links.upwork} target="_blank" rel="noreferrer">Hire me on Upwork <Arrow /><span className="sr-only"> (opens in a new tab)</span></a></li>
       </ul>

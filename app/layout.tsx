@@ -39,7 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <header className="site-header">
             <Link href="/" className="brand" aria-label={`${site.name}, home`}>
               <span className="brand-mark" aria-hidden="true">{site.shortName}</span>
-              <span><strong>{site.name}</strong><small>Full stack · Data &amp; AI · 22 years</small></span>
+              <span><strong>{site.name}</strong><small>Full stack · Data &amp; AI · 15+ years</small></span>
             </Link>
             <nav aria-label="Primary navigation">
               <Link href="/#services">Services</Link>
